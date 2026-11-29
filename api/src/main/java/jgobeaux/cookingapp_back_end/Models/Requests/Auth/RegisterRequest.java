@@ -1,4 +1,4 @@
-package jgobeaux.cookingapp_back_end.Models.Requests;
+package jgobeaux.cookingapp_back_end.Models.Requests.Auth;
 
 import jgobeaux.cookingapp_back_end.entities.User;
 
