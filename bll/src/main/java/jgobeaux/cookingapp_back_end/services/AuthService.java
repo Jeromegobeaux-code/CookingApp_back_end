@@ -6,6 +6,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 public interface AuthService extends UserDetailsService {
 
     User Login(String UserName, String Password);
-    User Register(String UserName,String Password, String Mail);
+    User Register(User user);
 
 }

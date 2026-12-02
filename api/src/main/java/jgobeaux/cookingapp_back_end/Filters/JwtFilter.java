@@ -4,6 +4,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jgobeaux.cookingapp_back_end.Models.UserContext;
 import jgobeaux.cookingapp_back_end.Utils.JwtUtils;
 import jgobeaux.cookingapp_back_end.services.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -24,28 +25,24 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        final String authorizationHeader = request.getHeader("Authorization");
 
-        String userName = null;
-        String jwtToken = null;
-        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer "))
-        {
-            jwtToken = authorizationHeader.substring(7);
-            userName = jwtUtils.extractUsername(jwtToken);
+        String authorizationHeader = request.getHeader("Authorization");
+
+        if(authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+            String token = authorizationHeader.substring(7);
+
+            UserContext user = jwtUtils.getUser(token);
+
+            UsernamePasswordAuthenticationToken upt = new UsernamePasswordAuthenticationToken(
+                    user,
+                    token,
+                    user.getAuthorities()
+            );
+
+            SecurityContextHolder.getContext().setAuthentication(upt);
         }
 
-        if(userName==null && SecurityContextHolder.getContext().getAuthentication()==null)
-        {
-            UserDetails userDetails = customUserDetailService.loadUserByUsername(userName);
-
-            if(jwtUtils.validateToken(jwtToken, userDetails))
-            {
-                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                authentication.setDetails(authentication.getDetails());
-                SecurityContextHolder.getContext().setAuthentication(authentication);
-            }
-
-            filterChain.doFilter(request,response);
+        filterChain.doFilter(request, response);
         }
     }
-}
+
