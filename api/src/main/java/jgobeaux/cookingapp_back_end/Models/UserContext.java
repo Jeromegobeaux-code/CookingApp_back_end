@@ -8,7 +8,8 @@ import java.util.List;
 public record UserContext(
         Integer id,
         String email,
-        String role
+        String role,
+        String username
 ) {
 
     public List<? extends GrantedAuthority> getAuthorities() {

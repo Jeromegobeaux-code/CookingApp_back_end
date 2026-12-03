@@ -32,7 +32,7 @@ public class User implements UserDetails {
 
     @Setter
     @Column(nullable = false, length = 200)
-    private String Mail;
+    private String mail;
 
     private final Date CreatedAt;
 
@@ -41,7 +41,7 @@ public class User implements UserDetails {
         this.userRole = role;
         this.username = username;
         this.password = password;
-        this.Mail = Mail;
+        this.mail = Mail;
         this.CreatedAt = new Date();
 
     }
@@ -51,7 +51,7 @@ public class User implements UserDetails {
         this.userRole = UserRole.user;
         this.username = username;
         this.password = password;
-        this.Mail = Mail;
+        this.mail = Mail;
         this.CreatedAt = new Date();
 
     }

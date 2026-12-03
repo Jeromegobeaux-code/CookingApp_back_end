@@ -38,7 +38,7 @@ public class AuthServiceImpl implements AuthService {
         {
             throw new  IllegalArgumentException("Username already exists");
         }
-        if (userRepository.findByEmail(user.getMail()).isPresent()){
+        if (userRepository.findByMail(user.getMail()).isPresent()){
             throw new   IllegalArgumentException("Mail already in use");
         }
 

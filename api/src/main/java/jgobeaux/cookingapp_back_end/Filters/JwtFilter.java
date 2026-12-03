@@ -20,7 +20,6 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
 
-    private  final AuthService customUserDetailService;
     private final JwtUtils jwtUtils;
 
     @Override
