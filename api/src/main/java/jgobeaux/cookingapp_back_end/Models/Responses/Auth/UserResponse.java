@@ -5,7 +5,7 @@ import jgobeaux.cookingapp_back_end.enums.UserRole;
 
 public record UserResponse(
     Long id,
-    String email,
+    String username,
     UserRole role
 ) {
 
@@ -14,7 +14,7 @@ public record UserResponse(
         return  new UserResponse
                 (
                    user.getId(),
-                   user.getMail(),
+                   user.getUsername(),
                    user.getUserRole()
                 );
     }

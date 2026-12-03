@@ -39,6 +39,8 @@ public class AuthController {
 
         UserTokenResponse response = mapUser(user);
 
+        log.info("User : {} logged with success", user.getUsername());
+
         return  ResponseEntity.ok(response);
     }
 
@@ -72,6 +74,9 @@ public class AuthController {
     {
         User user = authService.Register(request.toEntity());
         UserTokenResponse response = mapUser(user);
+
+        log.info("User : {} created a account with success", user.getUsername());
+
 
         return ResponseEntity.ok(response);
     }
