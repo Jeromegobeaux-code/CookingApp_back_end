@@ -6,11 +6,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jgobeaux.cookingapp_back_end.Models.UserContext;
 import jgobeaux.cookingapp_back_end.Utils.JwtUtils;
-import jgobeaux.cookingapp_back_end.services.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -27,21 +25,24 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String authorizationHeader = request.getHeader("Authorization");
 
-        if(authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
             String token = authorizationHeader.substring(7);
 
-            UserContext user = jwtUtils.getUser(token);
+            // Token invalide / expiré / refresh token : on n'authentifie simplement pas la requête.
+            // Les routes protégées répondront 401, les routes publiques continueront de fonctionner.
+            if (jwtUtils.validateAccessToken(token)) {
+                UserContext user = jwtUtils.getUser(token);
 
-            UsernamePasswordAuthenticationToken upt = new UsernamePasswordAuthenticationToken(
-                    user,
-                    token,
-                    user.getAuthorities()
-            );
+                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                        user,
+                        null,
+                        user.getAuthorities()
+                );
 
-            SecurityContextHolder.getContext().setAuthentication(upt);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
         }
 
         filterChain.doFilter(request, response);
-        }
     }
-
+}

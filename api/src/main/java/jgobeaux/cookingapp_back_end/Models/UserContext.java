@@ -6,7 +6,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import java.util.List;
 
 public record UserContext(
-        Integer id,
+        Long id,
         String username,
         String role
 ) {
