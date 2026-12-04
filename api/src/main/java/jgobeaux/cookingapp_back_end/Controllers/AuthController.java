@@ -28,6 +28,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<UserTokenResponse> login(@Valid @RequestBody LoginRequest request) {
+        log.debug("Login request: {}", request.username());
         User user = authService.Login(request.username(), request.password());
         log.info("User : {} logged with success", user.getUsername());
         return ResponseEntity.ok(mapUser(user));
@@ -51,6 +52,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<UserTokenResponse> register(@Valid @RequestBody RegisterRequest request) {
+        log.debug("Register request: {}", request.toString());
         User user = authService.Register(request.toEntity());
         log.info("User : {} created a account with success", user.getUsername());
         return ResponseEntity.ok(mapUser(user));

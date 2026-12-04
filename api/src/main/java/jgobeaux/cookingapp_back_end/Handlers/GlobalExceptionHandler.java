@@ -1,6 +1,6 @@
 package jgobeaux.cookingapp_back_end.Handlers;
 
-import jgobeaux.cookingapp_back_end.exceptions.UserAlreadyExistsException;
+import jgobeaux.cookingapp_back_end.exceptions.authExceptions.UserAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.core.AuthenticationException;

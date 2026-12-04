@@ -1,0 +1,30 @@
+package jgobeaux.cookingapp_back_end.Controllers;
+
+
+import jgobeaux.cookingapp_back_end.exceptions.BaseException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+@Slf4j
+public class ExceptionsHandler {
+
+    @ExceptionHandler(BaseException.class)
+    public ResponseEntity<?> handleException(BaseException e)
+    {
+        log.error(e.getMessage());
+        return ResponseEntity.status(e.getStatus()).body(e.getMessage());
+
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<?> handleAuthenticationException(Exception e)
+    {
+        log.error(e.getMessage());
+        return ResponseEntity.internalServerError().build();
+    }
+
+}

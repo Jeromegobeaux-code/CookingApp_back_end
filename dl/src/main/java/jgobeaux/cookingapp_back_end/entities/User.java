@@ -16,7 +16,7 @@ import java.util.List;
 @Table(name = "AppUser")
 @Getter
 @ToString(exclude = "password")
-@NoArgsConstructor(access = AccessLevel.PROTECTED) // obligatoire pour JPA/Hibernate
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User implements UserDetails {
 
     @Id
