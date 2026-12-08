@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
 import java.util.Optional;
 import java.util.UUID;
@@ -19,6 +20,8 @@ import java.util.UUID;
 public class JwtUtils {
 
     public static final String ACCESS = "access";
+    public static final String REFRESH = "refresh";
+
 
     private final SecretKey secretKey;
     private final JwtParser jwtParser;
@@ -44,6 +47,18 @@ public class JwtUtils {
                 .compact();
     }
 
+    public String generateRefreshToken(User user, String jti, Instant expiresAt) {
+        return Jwts.builder()                              // un builder neuf à chaque token
+                .subject(user.getUsername())
+                .id(jti)                                   // claim jti : clé de la ligne en base
+                .claim("type", REFRESH)
+                .issuedAt(new Date())
+                .expiration(Date.from(expiresAt))
+                .signWith(secretKey)
+                .compact();
+    }
+
+
     public Optional<Claims> parseIfValid(String token, String expectedType) {
         try {
             Claims claims = jwtParser.parseSignedClaims(token).getPayload();
@@ -58,6 +73,20 @@ public class JwtUtils {
             return null;
         }
         return authorizationHeader.substring(7).trim();
+    }
+
+    public Instant getExpiration(String accessToken) {
+
+        return jwtParser.parseSignedClaims(accessToken)
+                .getPayload()
+                .getExpiration()      // java.util.Date (claim "exp")
+                .toInstant();
+    }
+
+    public String getJti(String accessToken) {
+        return jwtParser.parseSignedClaims(accessToken)
+                .getPayload()
+                .getId();             // claim "jti"
     }
 
 }

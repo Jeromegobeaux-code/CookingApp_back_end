@@ -4,7 +4,6 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jgobeaux.cookingapp_back_end.Models.UserContext;
 import jgobeaux.cookingapp_back_end.Utils.JwtUtils;
 import jgobeaux.cookingapp_back_end.services.TokenBlacklistService;
 import lombok.RequiredArgsConstructor;
