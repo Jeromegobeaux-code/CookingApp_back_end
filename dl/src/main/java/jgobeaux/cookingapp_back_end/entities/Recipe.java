@@ -1,8 +1,6 @@
 package jgobeaux.cookingapp_back_end.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
@@ -16,7 +14,9 @@ public class Recipe {
     @Id
     Long id;
 
-    Long authorId;
+    @ManyToOne
+    @JoinColumn(name = "author_id")
+    User author;
 
     String name;
 
