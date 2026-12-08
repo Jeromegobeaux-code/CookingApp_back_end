@@ -3,28 +3,25 @@ package jgobeaux.cookingapp_back_end.entities;
 import jakarta.persistence.*;
 import jgobeaux.cookingapp_back_end.enums.UserRole;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
 @Entity
 @Table(name = "AppUser")
 @Getter
-@ToString(exclude = "password")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class User implements UserDetails {
 
-    @Id
+    @Id @EqualsAndHashCode.Include
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Setter
-    @Column(nullable = false, unique = true, length = 200)
+    @Column(nullable = false, unique = true, length = 50)
     private String username;
 
     @Enumerated(EnumType.STRING)
@@ -32,17 +29,14 @@ public class User implements UserDetails {
     @Column(nullable = false, length = 200)
     private UserRole userRole;
 
-    @Setter
-    @Column(nullable = false, length = 200)
+    @Setter @ToString.Exclude
+    @Column(nullable = false)
     private String password;
 
     @Setter
     @Column(nullable = false, unique = true, length = 200)
     private String mail;
 
-    @CreationTimestamp
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
 
     public User(UserRole role, String username, String password, String mail) {
         this.userRole = role;
@@ -57,7 +51,7 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(userRole.name()));
+        return List.of(new SimpleGrantedAuthority("ROLE_"+ userRole.name().toUpperCase()));
     }
 
     // Une entité JPA doit comparer ses instances par identité (id), pas par tous ses champs

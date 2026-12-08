@@ -1,6 +1,9 @@
 spring:
   application:
     name: CookingApp_back_end
+  config:
+    # .env à la racine du projet ; le 2e chemin couvre un lancement depuis le dossier api/
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
 
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/storage}
@@ -21,3 +24,6 @@ spring:
       hibernate:
         format_sql: true
 
+jwt:
+  access-token-validity: 900
+  refresh-token-validity: 604800
