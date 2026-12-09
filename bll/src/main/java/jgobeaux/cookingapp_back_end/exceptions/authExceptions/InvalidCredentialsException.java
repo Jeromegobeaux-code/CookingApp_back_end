@@ -8,6 +8,6 @@ public class InvalidCredentialsException extends authException {
     }
 
     public InvalidCredentialsException(String body) {
-        super(HttpStatus.BAD_REQUEST,body);
+        super(HttpStatus.UNAUTHORIZED, "Invalid Username or Password");
     }
 }
