@@ -3,7 +3,7 @@ package jgobeaux.cookingapp_back_end.Models.Requests.Auth;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import jgobeaux.cookingapp_back_end.entities.User;
+import jgobeaux.cookingapp_back_end.entities.auth.User;
 
 public record RegisterRequest(
         @NotBlank(message = "Username is required")

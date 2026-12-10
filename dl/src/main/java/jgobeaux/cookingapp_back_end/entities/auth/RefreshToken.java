@@ -1,4 +1,4 @@
-package jgobeaux.cookingapp_back_end.entities;
+package jgobeaux.cookingapp_back_end.entities.auth;
 
 import jakarta.persistence.*;
 import lombok.Getter;

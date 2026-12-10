@@ -1,4 +1,4 @@
-package jgobeaux.cookingapp_back_end.entities;
+package jgobeaux.cookingapp_back_end.entities.auth;
 
 import jakarta.persistence.*;
 import jgobeaux.cookingapp_back_end.enums.UserRole;
@@ -15,6 +15,7 @@ import java.util.List;
 @Getter
 @NoArgsConstructor @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class User implements UserDetails {
+
 
     @Id @EqualsAndHashCode.Include
     @GeneratedValue(strategy = GenerationType.IDENTITY)

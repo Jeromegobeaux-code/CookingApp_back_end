@@ -1,6 +1,6 @@
-package jgobeaux.cookingapp_back_end.services.impl;
+package jgobeaux.cookingapp_back_end.services.auth.impl;
 
-import jgobeaux.cookingapp_back_end.services.TokenBlacklistService;
+import jgobeaux.cookingapp_back_end.services.auth.TokenBlacklistService;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;

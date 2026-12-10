@@ -1,15 +1,15 @@
-package jgobeaux.cookingapp_back_end.services.impl;
+package jgobeaux.cookingapp_back_end.services.auth.impl;
 
 import io.jsonwebtoken.Claims;
 import org.springframework.transaction.annotation.Transactional;
 import jgobeaux.cookingapp_back_end.Utils.JwtUtils;
-import jgobeaux.cookingapp_back_end.entities.RefreshToken;
-import jgobeaux.cookingapp_back_end.entities.User;
+import jgobeaux.cookingapp_back_end.entities.auth.RefreshToken;
+import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.exceptions.authExceptions.InvalidRefreshTokenException;
 import jgobeaux.cookingapp_back_end.models.AuthTokens;
 import jgobeaux.cookingapp_back_end.repositories.RefreshTokenRepository;
 import jgobeaux.cookingapp_back_end.repositories.UserRepository;
-import jgobeaux.cookingapp_back_end.services.RefreshTokenService;
+import jgobeaux.cookingapp_back_end.services.auth.RefreshTokenService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;

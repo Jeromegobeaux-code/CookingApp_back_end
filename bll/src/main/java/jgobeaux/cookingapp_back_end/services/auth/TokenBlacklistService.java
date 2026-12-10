@@ -1,4 +1,4 @@
-package jgobeaux.cookingapp_back_end.services;
+package jgobeaux.cookingapp_back_end.services.auth;
 
 import java.time.Instant;
 

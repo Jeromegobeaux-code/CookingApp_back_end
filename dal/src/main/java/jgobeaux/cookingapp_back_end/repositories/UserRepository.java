@@ -1,7 +1,7 @@
 package jgobeaux.cookingapp_back_end.repositories;
 
 
-import jgobeaux.cookingapp_back_end.entities.User;
+import jgobeaux.cookingapp_back_end.entities.auth.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

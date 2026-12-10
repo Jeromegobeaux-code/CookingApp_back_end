@@ -1,6 +1,6 @@
 package jgobeaux.cookingapp_back_end.Models.Responses.Auth;
 
-import jgobeaux.cookingapp_back_end.entities.User;
+import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.enums.UserRole;
 
 public record UserResponse(

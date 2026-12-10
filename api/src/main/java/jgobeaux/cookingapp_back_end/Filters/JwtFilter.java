@@ -5,7 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jgobeaux.cookingapp_back_end.Utils.JwtUtils;
-import jgobeaux.cookingapp_back_end.services.TokenBlacklistService;
+import jgobeaux.cookingapp_back_end.services.auth.TokenBlacklistService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
