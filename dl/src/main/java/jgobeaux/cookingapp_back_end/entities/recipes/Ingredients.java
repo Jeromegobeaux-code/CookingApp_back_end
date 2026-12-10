@@ -20,12 +20,7 @@ public class Ingredients {
     @Column(nullable = false, unique = true)
     private String  name;
 
-    private String category;
-
-    private int quantity;
-
-    @Enumerated(EnumType.STRING)
-    private MesurementUnit Unit;
-
+    @ManyToMany(fetch = FetchType.EAGER)
+    private IngredientCategories categories;
 
 }

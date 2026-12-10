@@ -1,7 +1,6 @@
 package jgobeaux.cookingapp_back_end.entities.recipes;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,9 +10,9 @@ import lombok.Setter;
 @Getter
 public class IngredientCategories {
 
-    @Id
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
-    
+
     @Setter
     String name;
 

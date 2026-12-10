@@ -14,7 +14,7 @@ public class RecipeTags {
 
     @EqualsAndHashCode.Include
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long Id;
+    Long id;
 
     @Setter
     @Column(unique = true)

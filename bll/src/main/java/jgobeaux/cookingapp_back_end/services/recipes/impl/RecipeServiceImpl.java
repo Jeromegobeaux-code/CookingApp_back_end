@@ -1,6 +1,8 @@
 package jgobeaux.cookingapp_back_end.services.recipes.impl;
 
+import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
+import jgobeaux.cookingapp_back_end.entities.recipes.RecipeStep;
 import jgobeaux.cookingapp_back_end.entities.recipes.RecipeTags;
 import jgobeaux.cookingapp_back_end.repositories.RecipeRepository;
 import jgobeaux.cookingapp_back_end.repositories.RecipeTagsRepository;
@@ -11,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Map;
@@ -37,6 +40,7 @@ public class RecipeServiceImpl implements RecipeService {
 
     }
 
+    @Transactional
     @Override
     public Recipe save(Recipe recipe) {
 
@@ -44,33 +48,36 @@ public class RecipeServiceImpl implements RecipeService {
 
     }
 
+    @Transactional
     @Override
-    public void delete(Long recipeId) {
+    public void delete(User user, Long recipeId) {
 
         if(!recipeRepository.existsById(recipeId))
         {
             throw new RuntimeException();
+        }
+        Recipe recipe = recipeRepository.findById(recipeId).get();
+        if(!recipe.getAuthor().getId().equals(user.getId()))
+        {
+            throw  new RuntimeException();
         }
 
         recipeRepository.deleteById(recipeId);
 
     }
 
-    @Override
-    public void update(Long RecipeId, Recipe recipe) {
-
-        Recipe existing = recipeRepository.findById(RecipeId).orElseThrow();
-
-        existing.setTitle(recipe.getTitle());
-        existing.setDescription(recipe.getDescription());
-        existing.setIngredients(recipe.getIngredients());
-        existing.setSteps(recipe.getSteps());
-        existing.setTags(recipe.getTags());
-        existing.setUpdatedAt(Instant.now());
-        existing.setCookingTime(recipe.getCookingTime());
-        existing.setPreparationTime(recipe.getPreparationTime());
-
-        recipeRepository.save(existing);
+    @Transactional
+    public Recipe update(Long id, RecipeCommand cmd) {
+        Recipe recipe = recipeRepository.findById(id)
+                .orElseThrow(() -> new RecipeNotFoundException(id));
+        recipe.setTitle(cmd.title());
+        // ... description, temps, servings
+        recipe.getSteps().clear();                                  // orphanRemoval
+        for (int i = 0; i < cmd.steps().size(); i++)
+            recipe.addStep(new RecipeStep(i + 1, cmd.steps().get(i), recipe));
+        // pareil pour les ingrédients : clear() puis addIngredient(...)
+        recipe.setUpdatedAt(Instant.now());
+        return recipe;   // pas de save() : l'entité est déjà gérée dans la transaction
     }
 
 

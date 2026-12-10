@@ -1,9 +1,9 @@
 package jgobeaux.cookingapp_back_end.Controllers;
 
 import jakarta.validation.Valid;
-import jgobeaux.cookingapp_back_end.Models.Requests.Recipes.NewRecipeRequest;
-import jgobeaux.cookingapp_back_end.Models.Requests.Recipes.UpdatedRecipeRequest;
-import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.RecipeResponse;
+import jgobeaux.cookingapp_back_end.Models.Requests.Recipes.RecipeRequest;
+import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.RecipeDetailsResponse;
+import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
 import jgobeaux.cookingapp_back_end.services.recipes.RecipeService;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -25,10 +25,10 @@ import java.util.Map;
 public class RecipeController {
 
     private final RecipeService recipeService;
-
+    //TODO create mapper for DTO
 
     @GetMapping
-    public ResponseEntity<Page<RecipeResponse>> find(
+    public ResponseEntity<Page<RecipeDetailsResponse>> find(
             @RequestParam(name = "page", required = false, defaultValue = "0") int page,
             @RequestParam(name = "size", required = false, defaultValue = "10") int size,
             @RequestParam Map<String, String> filters
@@ -39,18 +39,18 @@ public class RecipeController {
 
         Page<Recipe> recipes = recipeService.findRecipes(filters, pageable);
 
-        Page<RecipeResponse> responses = recipes.map(RecipeResponse::fromEntity);
+        Page<RecipeDetailsResponse> responses = recipes.map(RecipeDetailsResponse::fromEntity);
 
         return ResponseEntity.ok(responses);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<RecipeResponse> getById(
+    public ResponseEntity<RecipeDetailsResponse> getById(
             @PathVariable Long id)
     {
         Recipe recipe = recipeService.findById(id);
 
-        RecipeResponse response=RecipeResponse.fromEntity(recipe);
+        RecipeDetailsResponse response= RecipeDetailsResponse.fromEntity(recipe);
 
         return ResponseEntity.ok(response);
     }
@@ -58,7 +58,7 @@ public class RecipeController {
 
     @PostMapping
     public ResponseEntity<Void> save(
-            @Valid @RequestBody NewRecipeRequest request
+            @Valid @RequestBody RecipeRequest request
     )
     {
         recipeService.save(request.toRecipe());
@@ -67,20 +67,26 @@ public class RecipeController {
     }
 
 
-    @PutMapping
+    @PutMapping("/{id}")
     public  ResponseEntity<Void> update(
-            @Valid @RequestBody UpdatedRecipeRequest request
+            @PathVariable long id,
+            @Valid @RequestBody RecipeRequest request,
+            @AuthenticationPrincipal User user
             )
     {
-        recipeService.save(request.toRecipe());
+        Recipe recipe = request.toRecipe();
+
+        recipeService.update(user, id, recipe );
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(
-            @PathVariable long id
-    ){
-        recipeService.delete(id);
+            @PathVariable long id,
+            @AuthenticationPrincipal User user
+            ){
+
+        recipeService.delete(user,id);
 
         return ResponseEntity.noContent().build();
     }

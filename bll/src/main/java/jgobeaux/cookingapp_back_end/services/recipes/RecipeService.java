@@ -1,5 +1,6 @@
 package jgobeaux.cookingapp_back_end.services.recipes;
 
+import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
 import jgobeaux.cookingapp_back_end.specifications.SearchSpecification;
 import org.springframework.data.domain.Page;
@@ -20,9 +21,9 @@ public interface RecipeService {
     public Recipe save(Recipe recipe);
 
 
-    public void delete(Long recipeId);
+    public void delete(User user, Long recipeId);
 
 
-    public void update(Long RecipeId, Recipe recipe);
+    public void update(User user, Long RecipeId, Recipe recipe);
 
 }
