@@ -17,13 +17,6 @@ import java.util.Map;
 @Slf4j
 public class ExceptionsHandler {
 
-    @ExceptionHandler(BaseException.class)
-    public ResponseEntity<?> handleException(BaseException e)
-    {
-        log.error(e.getMessage());
-        return ResponseEntity.status(e.getStatus()).body(e.getMessage());
-
-    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<?> handleAuthenticationException(Exception e)

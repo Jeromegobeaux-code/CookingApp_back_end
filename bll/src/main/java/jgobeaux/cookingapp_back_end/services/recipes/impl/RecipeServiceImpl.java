@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 
@@ -65,8 +66,11 @@ public class RecipeServiceImpl implements RecipeService {
         existing.setIngredients(recipe.getIngredients());
         existing.setSteps(recipe.getSteps());
         existing.setTags(recipe.getTags());
+        existing.setUpdatedAt(Instant.now());
+        existing.setCookingTime(recipe.getCookingTime());
+        existing.setPreparationTime(recipe.getPreparationTime());
 
-        recipeRepository.save(recipe);
+        recipeRepository.save(existing);
     }
 
 
