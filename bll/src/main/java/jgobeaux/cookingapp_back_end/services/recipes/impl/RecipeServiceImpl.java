@@ -87,22 +87,20 @@ public class RecipeServiceImpl implements RecipeService {
         recipe.setServings(cmd.servings());
         recipe.setUpdatedAt(Instant.now());
 
-        // tags (ManyToMany)
         recipe.getTags().clear();
         recipe.getTags().addAll(loadTags(cmd.tagIds()));
 
-        // lignes d'ingrédients : clear() + add() à cause de orphanRemoval = true
         Map<Long, Ingredients> ingredientsById = loadIngredients(cmd.ingredients());
         recipe.getIngredients().clear();
         for (RecipeCommand.IngredientLine line : cmd.ingredients()) {
-            RecipeIngredient ri = new RecipeIngredient();
-            ri.setIngredient(ingredientsById.get(line.ingredientId()));
-            ri.setQuantity(line.quantity());
-            ri.setUnit(line.unit());
-            recipe.addIngredient(ri);
+            RecipeIngredient recipeIngredient = new RecipeIngredient();
+            recipeIngredient.setIngredient(ingredientsById.get(line.ingredientId()));
+            recipeIngredient.setQuantity(line.quantity());
+            recipeIngredient.setUnit(line.unit());
+            recipe.addIngredient(recipeIngredient);
         }
 
-        // étapes : la position vient de l'ordre de la liste
+
         recipe.getSteps().clear();
         for (int i = 0; i < cmd.steps().size(); i++) {
             recipe.addStep(new RecipeStep(i + 1, cmd.steps().get(i), recipe));
