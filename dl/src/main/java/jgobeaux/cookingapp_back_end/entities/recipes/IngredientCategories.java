@@ -16,4 +16,8 @@ public class IngredientCategories {
     @Setter
     String name;
 
+    public IngredientCategories(String _name)
+    {
+        this.name=_name;
+    }
 }

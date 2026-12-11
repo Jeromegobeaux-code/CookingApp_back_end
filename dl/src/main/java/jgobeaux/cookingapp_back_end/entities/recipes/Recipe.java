@@ -43,8 +43,8 @@ public class Recipe {
     @Column(nullable = false)
     int servings = 1;
 
-    private Instant createdAt;
-    private Instant updatedAt;
+    private Instant createdAt = Instant.now();
+    private Instant updatedAt = Instant.now();
 
     @OneToMany(mappedBy = "recipe", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("position ASC")
@@ -53,6 +53,15 @@ public class Recipe {
     @OneToMany(mappedBy = "recipe", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<RecipeIngredient> ingredients = new ArrayList<>();
 
+    public Recipe(String title,User author,String description,int preparationTime,int cookingTime, int servings)
+    {
+        this.title = title;
+        this.author = author;
+        this.description = description;
+        this.preparationTime = preparationTime;
+        this.cookingTime = cookingTime;
+        this.servings = servings;
+    }
 
     //private boolean isPublic;
 

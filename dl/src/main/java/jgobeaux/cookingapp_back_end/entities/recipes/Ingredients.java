@@ -7,6 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @NoArgsConstructor
 @Getter @Setter
@@ -20,7 +23,15 @@ public class Ingredients {
     @Column(nullable = false, unique = true)
     private String  name;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
     private IngredientCategories categories;
+
+    public Ingredients(String name, IngredientCategories category)
+    {
+        this.name= name;
+    }
+
+
 
 }

@@ -7,7 +7,7 @@ import java.util.List;
 
 public record RecipeDetailsResponse(
         Long id, String title, String description,
-        int preparationTime, int cookingTime, int servings,
+        int preparationTime, int cookingTime, int totalTime,int servings,
         List<TagsResponse> tags, AuthorResponse author,
         List<IngredientLineResponse> ingredients,
         List<StepResponse> steps,

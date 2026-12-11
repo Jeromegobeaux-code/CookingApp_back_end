@@ -1,10 +1,13 @@
 package jgobeaux.cookingapp_back_end.Controllers;
 
 import jakarta.validation.Valid;
+import jgobeaux.cookingapp_back_end.Models.RecipeMapper;
 import jgobeaux.cookingapp_back_end.Models.Requests.Recipes.RecipeRequest;
 import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.RecipeDetailsResponse;
+import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.RecipeSummaryResponse;
 import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
+import jgobeaux.cookingapp_back_end.repositories.RecipeRepository;
 import jgobeaux.cookingapp_back_end.services.recipes.RecipeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +19,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.Map;
 
 @Slf4j
@@ -25,10 +29,12 @@ import java.util.Map;
 public class RecipeController {
 
     private final RecipeService recipeService;
-    //TODO create mapper for DTO
+    private final RecipeMapper recipeMapper;
+
+    //TODO recreate mapper for DTO
 
     @GetMapping
-    public ResponseEntity<Page<RecipeDetailsResponse>> find(
+    public ResponseEntity<Page<RecipeSummaryResponse>> find(
             @RequestParam(name = "page", required = false, defaultValue = "0") int page,
             @RequestParam(name = "size", required = false, defaultValue = "10") int size,
             @RequestParam Map<String, String> filters
@@ -37,9 +43,8 @@ public class RecipeController {
 
         Pageable pageable = PageRequest.of(page, size, Sort.by("id").ascending());
 
-        Page<Recipe> recipes = recipeService.findRecipes(filters, pageable);
-
-        Page<RecipeDetailsResponse> responses = recipes.map(RecipeDetailsResponse::fromEntity);
+        Page<RecipeSummaryResponse> responses = recipeService.findRecipes(filters, pageable)
+                .map(recipeMapper::toSummary);
 
         return ResponseEntity.ok(responses);
     }
@@ -48,46 +53,39 @@ public class RecipeController {
     public ResponseEntity<RecipeDetailsResponse> getById(
             @PathVariable Long id)
     {
-        Recipe recipe = recipeService.findById(id);
-
-        RecipeDetailsResponse response= RecipeDetailsResponse.fromEntity(recipe);
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(recipeMapper.toDetail(recipeService.findById(id)));
     }
 
 
     @PostMapping
-    public ResponseEntity<Void> save(
-            @Valid @RequestBody RecipeRequest request
+    public ResponseEntity<RecipeDetailsResponse> save(
+            @Valid @RequestBody RecipeRequest request,
+             @AuthenticationPrincipal User user
     )
     {
-        recipeService.save(request.toRecipe());
+        Recipe created = recipeService.create(recipeMapper.toCommand(request), user);
 
-        return  ResponseEntity.ok().build();
+        return ResponseEntity
+                .created(URI.create("/recipes/" + created.getId()))
+                .body(recipeMapper.toDetail(created));
     }
 
 
     @PutMapping("/{id}")
-    public  ResponseEntity<Void> update(
+    public  ResponseEntity<RecipeDetailsResponse> update(
             @PathVariable long id,
             @Valid @RequestBody RecipeRequest request,
             @AuthenticationPrincipal User user
             )
     {
-        Recipe recipe = request.toRecipe();
+        Recipe updated = recipeService.update(id, recipeMapper.toCommand(request), user);
 
-        recipeService.update(user, id, recipe );
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(recipeMapper.toDetail(updated));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(
-            @PathVariable long id,
-            @AuthenticationPrincipal User user
-            ){
-
-        recipeService.delete(user,id);
-
+    public ResponseEntity<Void> delete(@PathVariable Long id, @AuthenticationPrincipal User user) {
+        recipeService.delete(id, user);
         return ResponseEntity.noContent().build();
     }
 
