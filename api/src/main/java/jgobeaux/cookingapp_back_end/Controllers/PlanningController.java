@@ -23,7 +23,6 @@ import java.util.List;
 @RequestMapping("/planning")
 public class PlanningController {
 
-
     private final PlanningService  planningService;
     private final MealMapper mealMapper;
 
