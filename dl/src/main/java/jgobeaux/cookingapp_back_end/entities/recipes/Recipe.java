@@ -63,7 +63,7 @@ public class Recipe {
         this.servings = servings;
     }
 
-    //private boolean isPublic;
+//    private boolean isPublic;
 
     public void addStep(RecipeStep step) {
         step.setRecipe(this);

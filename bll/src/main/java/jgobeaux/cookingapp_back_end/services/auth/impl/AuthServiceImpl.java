@@ -4,7 +4,7 @@ import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.enums.UserRole;
 import jgobeaux.cookingapp_back_end.exceptions.authExceptions.InvalidCredentialsException;
 import jgobeaux.cookingapp_back_end.exceptions.authExceptions.UserAlreadyExistsException;
-import jgobeaux.cookingapp_back_end.repositories.UserRepository;
+import jgobeaux.cookingapp_back_end.repositories.auth.UserRepository;
 import jgobeaux.cookingapp_back_end.services.auth.AuthService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

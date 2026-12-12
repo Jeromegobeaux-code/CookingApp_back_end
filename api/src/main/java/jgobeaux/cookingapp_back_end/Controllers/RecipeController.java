@@ -7,7 +7,6 @@ import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.RecipeDetailsRespon
 import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.RecipeSummaryResponse;
 import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
-import jgobeaux.cookingapp_back_end.repositories.RecipeRepository;
 import jgobeaux.cookingapp_back_end.services.recipes.RecipeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

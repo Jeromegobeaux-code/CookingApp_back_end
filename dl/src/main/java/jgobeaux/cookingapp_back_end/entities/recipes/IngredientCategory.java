@@ -8,7 +8,7 @@ import lombok.Setter;
 @Entity
 @NoArgsConstructor
 @Getter
-public class IngredientCategories {
+public class IngredientCategory {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
@@ -16,8 +16,8 @@ public class IngredientCategories {
     @Setter
     String name;
 
-    public IngredientCategories(String _name)
+    public IngredientCategory(String name)
     {
-        this.name=_name;
+        this.name=name;
     }
 }
