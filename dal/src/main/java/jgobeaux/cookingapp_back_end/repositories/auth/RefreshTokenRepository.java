@@ -1,4 +1,4 @@
-package jgobeaux.cookingapp_back_end.repositories;
+package jgobeaux.cookingapp_back_end.repositories.auth;
 
 import jgobeaux.cookingapp_back_end.entities.auth.RefreshToken;
 import jgobeaux.cookingapp_back_end.entities.auth.User;

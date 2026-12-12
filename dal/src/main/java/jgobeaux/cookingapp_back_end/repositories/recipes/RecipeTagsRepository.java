@@ -1,4 +1,4 @@
-package jgobeaux.cookingapp_back_end.repositories;
+package jgobeaux.cookingapp_back_end.repositories.recipes;
 
 import jgobeaux.cookingapp_back_end.entities.recipes.RecipeTags;
 import org.springframework.data.jpa.repository.JpaRepository;

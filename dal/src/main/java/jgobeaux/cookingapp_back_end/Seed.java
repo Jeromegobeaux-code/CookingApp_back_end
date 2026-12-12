@@ -1,12 +1,15 @@
 package jgobeaux.cookingapp_back_end;
 
 import jgobeaux.cookingapp_back_end.entities.auth.User;
-import jgobeaux.cookingapp_back_end.entities.recipes.IngredientCategories;
+import jgobeaux.cookingapp_back_end.entities.recipes.IngredientCategory;
 import jgobeaux.cookingapp_back_end.entities.recipes.Ingredients;
-import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
 import jgobeaux.cookingapp_back_end.entities.recipes.RecipeTags;
 import jgobeaux.cookingapp_back_end.enums.UserRole;
-import jgobeaux.cookingapp_back_end.repositories.*;
+import jgobeaux.cookingapp_back_end.repositories.auth.UserRepository;
+import jgobeaux.cookingapp_back_end.repositories.ingredients.IngredientsCategoryRepository;
+import jgobeaux.cookingapp_back_end.repositories.ingredients.IngredientsRepository;
+import jgobeaux.cookingapp_back_end.repositories.recipes.RecipeRepository;
+import jgobeaux.cookingapp_back_end.repositories.recipes.RecipeTagsRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,7 +25,7 @@ public class Seed implements CommandLineRunner {
     private final IngredientsCategoryRepository ingredientsCategoryRepository;
     private final RecipeRepository recipeRepository;
     private final RecipeTagsRepository recipeTagsRepository;
-    private final IngredientsRepository  ingredientsRepository;
+    private final IngredientsRepository ingredientsRepository;
 
     private final PasswordEncoder passwordEncoder;
 
@@ -35,77 +38,80 @@ public class Seed implements CommandLineRunner {
         {
             User user = new User(UserRole.user,"tester",passwordEncoder.encode("test1234"),"placeholder1@mail.com");
             User admin = new User(UserRole.admin,"admin",passwordEncoder.encode("test1234"),"placeholder2@mail.com");
+
+            userRepository.save(user);
+            userRepository.save(admin);
         }
 
         if(ingredientsCategoryRepository.count()==0){
 
-            List<IngredientCategories> categories = List.of
+            List<IngredientCategory> categories = List.of
                     (
-                           new IngredientCategories
+                           new IngredientCategory
                                    (
                                        "Fruits"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                            "Légumes"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                            "Herbes aromatiques"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                            "Épices et assaisonnements"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Viandes et charcuterie"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Poissons et fruits de mer"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Poissons et fruits de mer"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Produits laitiers et œufs"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Féculents et céréales"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Légumineuses"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Condiments et sauces"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Sucres et produits sucrés"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Patisserie et boulangerie"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Fruits sec et oléagineux"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Conserves et bocaux"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Surgelés"
                                    ),
-                            new IngredientCategories
+                            new IngredientCategory
                                    (
                                         "Boissons et alcools"
                                    )
@@ -117,7 +123,7 @@ public class Seed implements CommandLineRunner {
 
         if(ingredientsRepository.count()==0)
         {
-            ingredientsRepository.saveAll(MultipleIngredients(List.of("Pomme", "Banane", "Citron", "Orange", "Fraise", "Avocat"),ingredientsCategoryRepository.findByName("Fruits")));
+            ingredientsRepository.saveAll(MultipleIngredients(List.of("Pomme", "Banane", "Citron", "Orange", "Fraise", "Avocat"), ingredientsCategoryRepository.findByName("Fruits")));
 
             ingredientsRepository.saveAll(MultipleIngredients(List.of("Oignon", "Ail", "Échalote", "Carotte", "Pomme de terre", "Tomate", "Courgette", "Aubergine",
                 "Poivron rouge", "Champignon de Paris", "Poireau", "Brocoli", "Épinards", "Salade verte", "Concombre"),ingredientsCategoryRepository.findByName("Légumes")));
@@ -167,7 +173,7 @@ public class Seed implements CommandLineRunner {
 
     }
 
-    public List<Ingredients> MultipleIngredients(List<String> _ingredients, IngredientCategories category)
+    public List<Ingredients> MultipleIngredients(List<String> _ingredients, IngredientCategory category)
     {
         List<Ingredients> ingredients = new ArrayList<>();
         for (String _ingredient : _ingredients)

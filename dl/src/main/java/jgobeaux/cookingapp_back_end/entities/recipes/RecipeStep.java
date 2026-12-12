@@ -13,7 +13,7 @@ import lombok.Setter;
 public class RecipeStep {
 
     @EqualsAndHashCode.Include
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy =  GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)

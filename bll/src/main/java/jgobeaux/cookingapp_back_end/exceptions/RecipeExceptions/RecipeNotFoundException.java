@@ -1,4 +1,4 @@
-package jgobeaux.cookingapp_back_end.exceptions.RecipeException;
+package jgobeaux.cookingapp_back_end.exceptions.RecipeExceptions;
 
 import org.springframework.http.HttpStatus;
 

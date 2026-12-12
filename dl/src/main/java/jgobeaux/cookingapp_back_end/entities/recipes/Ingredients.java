@@ -1,14 +1,10 @@
 package jgobeaux.cookingapp_back_end.entities.recipes;
 
 import jakarta.persistence.*;
-import jgobeaux.cookingapp_back_end.enums.MesurementUnit;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @NoArgsConstructor
@@ -25,9 +21,9 @@ public class Ingredients {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
-    private IngredientCategories categories;
+    private IngredientCategory categories;
 
-    public Ingredients(String name, IngredientCategories category)
+    public Ingredients(String name, IngredientCategory category)
     {
         this.name= name;
     }
