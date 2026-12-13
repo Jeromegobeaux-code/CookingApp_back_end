@@ -38,13 +38,11 @@ public class AuthController {
     @Value("${jwt.refresh-token-validity}")
     private long refreshTokenValidity;
 
-    @PreAuthorize("isAnonymous()")
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         return openSession(authService.Register(request.toEntity()));
     }
 
-    @PreAuthorize("isAnonymous()")
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         User user = authService.Login(request.username(), request.password());
@@ -52,7 +50,6 @@ public class AuthController {
         return openSession(user);
     }
 
-    @PreAuthorize("isAnonymous()")
     @PostMapping("/refresh")
     public ResponseEntity<AuthResponse> refresh(
             @CookieValue(name = REFRESH_COOKIE, required = false) String refreshToken) {
@@ -65,7 +62,6 @@ public class AuthController {
                 .body(new AuthResponse(UserResponse.fromEntity(tokens.user()), tokens.accessToken()));
     }
 
-    @PreAuthorize("isAuthenticated()")
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(@RequestHeader(HttpHeaders.AUTHORIZATION) String authorization,
                                        @CookieValue(name = REFRESH_COOKIE, required = false) String refreshToken) {
@@ -79,7 +75,6 @@ public class AuthController {
                 .build();
     }
 
-    @PreAuthorize("isAuthenticated()")
     @GetMapping("/me")
     public ResponseEntity<UserResponse> me(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(UserResponse.fromEntity(user));
