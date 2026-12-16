@@ -10,7 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class RecipeTags {
+public class RecipeTag {
 
     @EqualsAndHashCode.Include
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,7 +20,7 @@ public class RecipeTags {
     @Column(unique = true)
     String name;
 
-    public RecipeTags(String name)
+    public RecipeTag(String name)
     {
         this.name=name;
     }

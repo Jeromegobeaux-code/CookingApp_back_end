@@ -1,6 +1,6 @@
 package jgobeaux.cookingapp_back_end.models;
 
-import jgobeaux.cookingapp_back_end.enums.MesurementUnit;
+import jgobeaux.cookingapp_back_end.enums.MeasurementUnit;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -23,6 +23,6 @@ public record RecipeCommand(String title,
         steps = steps == null ? List.of() : steps;
     }
 
-    public record IngredientLine(Long ingredientId, BigDecimal quantity, MesurementUnit unit) {
+    public record IngredientLine(Long ingredientId, BigDecimal quantity, MeasurementUnit unit) {
     }
 }

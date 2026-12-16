@@ -1,6 +1,7 @@
 package jgobeaux.cookingapp_back_end.entities.recipes;
 
 import jakarta.persistence.*;
+import jgobeaux.cookingapp_back_end.enums.MeasurementUnit;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Ingredients {
+public class Ingredient {
 
     @Id @EqualsAndHashCode.Include
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,13 +22,17 @@ public class Ingredients {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
-    private IngredientCategory categories;
+    private IngredientCategory category;
 
-    public Ingredients(String name, IngredientCategory category)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private MeasurementUnit unit;
+
+    public Ingredient(String name, IngredientCategory category)
     {
         this.name= name;
+        this.category = category;
     }
-
 
 
 }

@@ -40,13 +40,14 @@ public class AuthServiceImpl implements AuthService {
             log.warn("Registration attemp with exisitng username {}", user.getUsername());
             throw new UserAlreadyExistsException("username");
         }
-        if (userRepository.findByMail(user.getMail()).isPresent()) {
-            log.warn("Registration attempt with existing mail {}", user.getMail());
+        if (userRepository.findByMail(user.getMail().trim().toLowerCase()).isPresent()) {
+            log.warn("Registration attempt with existing mail {}", user.getMail().trim().toLowerCase());
             throw new UserAlreadyExistsException("mail");
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setUserRole(UserRole.user);
+        user.setPassword(user.getPassword().trim().toLowerCase());
 
         return userRepository.save(user);
     }

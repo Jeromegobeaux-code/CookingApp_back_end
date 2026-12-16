@@ -1,12 +1,14 @@
 package jgobeaux.cookingapp_back_end.services.recipes.impl;
 
 import jgobeaux.cookingapp_back_end.entities.auth.User;
+import jgobeaux.cookingapp_back_end.entities.planning.PlannedMeal;
 import jgobeaux.cookingapp_back_end.entities.recipes.*;
 import jgobeaux.cookingapp_back_end.enums.UserRole;
 import jgobeaux.cookingapp_back_end.exceptions.RecipeExceptions.RecipeNotFoundException;
 import jgobeaux.cookingapp_back_end.exceptions.RecipeExceptions.UnknownReferenceException;
 import jgobeaux.cookingapp_back_end.models.RecipeCommand;
 import jgobeaux.cookingapp_back_end.repositories.ingredients.IngredientsRepository;
+import jgobeaux.cookingapp_back_end.repositories.planning.PlannedMealRepository;
 import jgobeaux.cookingapp_back_end.repositories.recipes.RecipeRepository;
 import jgobeaux.cookingapp_back_end.repositories.recipes.RecipeTagsRepository;
 import jgobeaux.cookingapp_back_end.services.recipes.RecipeService;
@@ -34,6 +36,7 @@ public class RecipeServiceImpl implements RecipeService {
     private final RecipeRepository recipeRepository;
     private final RecipeTagsRepository tagsRepository;
     private final IngredientsRepository ingredientsRepository;
+    private final PlannedMealRepository plannedMealRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -71,6 +74,13 @@ public class RecipeServiceImpl implements RecipeService {
     @Transactional
     public void delete(Long id, User requester) {
         Recipe recipe = recipeRepository.findById(id).orElseThrow(() -> new RecipeNotFoundException());
+
+        if(plannedMealRepository.existsByRecipeId(recipe.getId()))
+        {
+            //TODO change code to auto delete planned meal with recipe for release
+            throw new RuntimeException("Planned meal exists wit recipe : can't delete it");
+        }
+
         checkCanModify(recipe, requester);
         recipeRepository.delete(recipe);
     }
@@ -90,13 +100,12 @@ public class RecipeServiceImpl implements RecipeService {
         recipe.getTags().clear();
         recipe.getTags().addAll(loadTags(cmd.tagIds()));
 
-        Map<Long, Ingredients> ingredientsById = loadIngredients(cmd.ingredients());
+        Map<Long, Ingredient> ingredientsById = loadIngredients(cmd.ingredients());
         recipe.getIngredients().clear();
         for (RecipeCommand.IngredientLine line : cmd.ingredients()) {
             RecipeIngredient recipeIngredient = new RecipeIngredient();
             recipeIngredient.setIngredient(ingredientsById.get(line.ingredientId()));
             recipeIngredient.setQuantity(line.quantity());
-            recipeIngredient.setUnit(line.unit());
             recipe.addIngredient(recipeIngredient);
         }
 
@@ -107,23 +116,23 @@ public class RecipeServiceImpl implements RecipeService {
         }
     }
 
-    private Set<RecipeTags> loadTags(Set<Long> ids) {
+    private Set<RecipeTag> loadTags(Set<Long> ids) {
         if (ids.isEmpty()) {
             return Set.of();
         }
-        List<RecipeTags> found = tagsRepository.findAllById(ids);
+        List<RecipeTag> found = tagsRepository.findAllById(ids);
         if (found.size() != ids.size()) {
-            Set<Long> foundIds = found.stream().map(RecipeTags::getId).collect(Collectors.toSet());
+            Set<Long> foundIds = found.stream().map(RecipeTag::getId).collect(Collectors.toSet());
             Long missing = ids.stream().filter(id -> !foundIds.contains(id)).findFirst().orElseThrow();
             throw new UnknownReferenceException("tag");
         }
         return new HashSet<>(found);
     }
 
-    private Map<Long, Ingredients> loadIngredients(List<RecipeCommand.IngredientLine> lines) {
+    private Map<Long, Ingredient> loadIngredients(List<RecipeCommand.IngredientLine> lines) {
         List<Long> ids = lines.stream().map(RecipeCommand.IngredientLine::ingredientId).distinct().toList();
-        Map<Long, Ingredients> byId = ingredientsRepository.findAllById(ids).stream()
-                .collect(Collectors.toMap(Ingredients::getId, Function.identity()));
+        Map<Long, Ingredient> byId = ingredientsRepository.findAllById(ids).stream()
+                .collect(Collectors.toMap(Ingredient::getId, Function.identity()));
         for (Long id : ids) {
             if (!byId.containsKey(id)) {
                 throw new UnknownReferenceException("ingredient");

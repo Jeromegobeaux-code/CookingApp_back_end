@@ -38,7 +38,7 @@ public class Recipe {
     @JoinTable(name = "recipe_tag",
             joinColumns = @JoinColumn(name = "recipe_id"),
             inverseJoinColumns = @JoinColumn(name = "tag_id"))
-    private Set<RecipeTags> tags = new HashSet<>();
+    private Set<RecipeTag> tags = new HashSet<>();
 
     @Column(nullable = false)
     int servings = 1;

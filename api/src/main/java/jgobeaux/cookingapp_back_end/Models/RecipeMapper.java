@@ -10,10 +10,7 @@ import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.RecipeSummaryRespon
 import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.StepResponse;
 import jgobeaux.cookingapp_back_end.Models.Responses.Recipes.TagsResponse;
 import jgobeaux.cookingapp_back_end.entities.auth.User;
-import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
-import jgobeaux.cookingapp_back_end.entities.recipes.RecipeIngredient;
-import jgobeaux.cookingapp_back_end.entities.recipes.RecipeStep;
-import jgobeaux.cookingapp_back_end.entities.recipes.RecipeTags;
+import jgobeaux.cookingapp_back_end.entities.recipes.*;
 import jgobeaux.cookingapp_back_end.models.RecipeCommand;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -53,7 +50,7 @@ public interface RecipeMapper {
 
     AuthorResponse toAuthor(User user);
 
-    TagsResponse toTag(RecipeTags tag);
+    TagsResponse toTag(RecipeTag tag);
 
     StepResponse toStep(RecipeStep step);
 
@@ -62,9 +59,9 @@ public interface RecipeMapper {
     IngredientLineResponse toIngredientLine(RecipeIngredient line);
 
     
-    default List<TagsResponse> toTags(Set<RecipeTags> tags) {
+    default List<TagsResponse> toTags(Set<RecipeTag> tags) {
         return tags.stream()
-                .sorted(Comparator.comparing(RecipeTags::getName))
+                .sorted(Comparator.comparing(RecipeTag::getName))
                 .map(this::toTag)
                 .toList();
     }
