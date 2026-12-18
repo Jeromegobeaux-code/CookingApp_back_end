@@ -4,6 +4,7 @@ package jgobeaux.cookingapp_back_end.services.pantry;
 import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.pantry.PantryItem;
 import jgobeaux.cookingapp_back_end.models.AddPantryItemCommand;
+import jgobeaux.cookingapp_back_end.models.UpdatePantryItemCommand;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -15,9 +16,7 @@ public interface PantryService {
     void addToStock(AddPantryItemCommand cmd, User owner);
     //réellement utile ? addAll avec un seul item dans liste pouurait faire la memee chose ?
 
-    void deleteItemFromStock(Long pantryItemId, User owner);
-
-    void updateItemFromStock(BigDecimal quantity, Long itemId, User owber);
+    void updateItemFromStock(UpdatePantryItemCommand cmd, User owner);
 
     void clearStock(User Owner);
 

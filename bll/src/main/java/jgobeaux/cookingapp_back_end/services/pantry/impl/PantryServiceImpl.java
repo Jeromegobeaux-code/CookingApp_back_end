@@ -7,6 +7,7 @@ import jgobeaux.cookingapp_back_end.entities.recipes.Ingredient;
 import jgobeaux.cookingapp_back_end.exceptions.RecipeExceptions.UnknownReferenceException;
 import jgobeaux.cookingapp_back_end.exceptions.pantryExceptions.PantryItemNotFoundException;
 import jgobeaux.cookingapp_back_end.models.AddPantryItemCommand;
+import jgobeaux.cookingapp_back_end.models.UpdatePantryItemCommand;
 import jgobeaux.cookingapp_back_end.repositories.ingredients.IngredientsRepository;
 import jgobeaux.cookingapp_back_end.repositories.pantry.PantryItemRepository;
 import jgobeaux.cookingapp_back_end.services.pantry.PantryService;
@@ -43,50 +44,22 @@ public class PantryServiceImpl implements PantryService {
 
        //regarde si user a déjà cet aliment dans sa pantry. Si oui, comparer date expiration, si les meme augmenter quantité existante, sinon créé nouvel item
 
-        if(!pantryRepository.existsByUserIdAndIngredientId(owner.getId(),ingredient.getId()))
-        {
-            PantryItem pantryItem = new PantryItem();
-            pantryRepository.save(pantryItem);
-        }
-        else
-        {
-            PantryItem existing = pantryRepository.findByUserIdAndIngredientId(owner.getId(),ingredient.getId()).orElseThrow();
-
-            if(existing.getExpiration().isEqual(cmd.expirationDate()))
-            {
-               existing.setQuantity(existing.getQuantity().add(cmd.quantity()));
-            }
-            else{
-                PantryItem pantryItem = new  PantryItem(ingredientsRepository.findById(cmd.ingredientId()).orElseThrow(),owner,cmd.quantity(),cmd.expirationDate());
-
-                pantryRepository.save(pantryItem);
-            }
-        }
-
-
+        pantryRepository.findByUserIdAndIngredientIdAndExpiration(owner.getId(), ingredient.getId(), cmd.expirationDate())
+        .ifPresentOrElse(
+                item -> item.addQuantity(cmd.quantity()),
+                () -> pantryRepository.save(new PantryItem(ingredient, owner, cmd.quantity(), cmd.expirationDate())));
 
     }
 
-    @Override
-    @Transactional
-    public void deleteItemFromStock(Long pantryItemId, User owner) {
-
-        PantryItem pantryItem = pantryRepository.findById(pantryItemId).orElseThrow();
-
-        if (!pantryItem.getOwner().equals(owner)) {
-            throw new RuntimeException("Le pantryItem n'existe pas");
-        }
-
-        pantryRepository.deleteById(pantryItemId);
-
-    }
 
     @Override
     @Transactional
-    public void updateItemFromStock(BigDecimal quantity, Long itemId, User owner) {
-        PantryItem pantryItem = findOwned(itemId, owner);
+    public void updateItemFromStock(UpdatePantryItemCommand cmd, User owner)
+    {
+        PantryItem pantryItem = findOwned(cmd.id(), owner);
 
-        pantryItem.setQuantity(quantity);
+        pantryItem.setQuantity(cmd.quantity());
+        pantryItem.setExpiration(cmd.expirationDate());
 
         pantryRepository.save(pantryItem);
     }

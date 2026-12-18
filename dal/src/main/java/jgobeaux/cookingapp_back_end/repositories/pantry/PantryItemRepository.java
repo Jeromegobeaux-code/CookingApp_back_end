@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,6 +22,8 @@ public interface PantryItemRepository extends JpaRepository<PantryItem, Long>
     Optional<PantryItem> findByUserIdAndIngredientId(Long userId, Long ingredientId);
 
     boolean existsByUserIdAndIngredientId(Long userId, Long ingredientId);
+
+    Optional<PantryItem> findByUserIdAndIngredientIdAndExpiration(Long userId, Long ingredientId, LocalDate expiration);
 
     @Modifying
     @Query("delete from PantryItem p where p.user.id = :userId")

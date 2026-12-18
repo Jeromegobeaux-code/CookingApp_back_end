@@ -28,7 +28,7 @@ public class PantryItem {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false, updatable = false)
-    private User owner;
+    private User user;
 
     @Setter
     @Min(0) @Column(nullable = false, precision = 12, scale = 3)
@@ -41,7 +41,7 @@ public class PantryItem {
 
     public PantryItem(Ingredient ingredient, User owner , BigDecimal quantity)
     {
-        this.owner = owner;
+        this.user = owner;
         this.ingredient = ingredient;
         this.quantity = quantity;
         this.expiration=null;
@@ -49,7 +49,7 @@ public class PantryItem {
 
     public PantryItem(Ingredient ingredient, User owner , BigDecimal quantity, LocalDate expiration)
     {
-        this.owner = owner;
+        this.user = owner;
         this.ingredient = ingredient;
         this.quantity = quantity;
         this.expiration = expiration;

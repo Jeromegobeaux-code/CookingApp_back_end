@@ -56,6 +56,7 @@ public interface RecipeMapper {
 
     @Mapping(target = "ingredientId", source = "ingredient.id")
     @Mapping(target = "name", source = "ingredient.name")
+    @Mapping(target = "unit", source = "ingredient.unit")
     IngredientLineResponse toIngredientLine(RecipeIngredient line);
 
     

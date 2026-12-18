@@ -1,7 +1,9 @@
 package jgobeaux.cookingapp_back_end.Controllers;
 
 
+import jgobeaux.cookingapp_back_end.Models.PantryMapper;
 import jgobeaux.cookingapp_back_end.Models.Requests.pantry.AddPantryItemRequest;
+import jgobeaux.cookingapp_back_end.Models.Requests.pantry.UpdatePantryItemRequest;
 import jgobeaux.cookingapp_back_end.Models.Responses.pantry.MissingIngredientResponse;
 import jgobeaux.cookingapp_back_end.Models.Responses.pantry.PantryItemResponse;
 import jgobeaux.cookingapp_back_end.entities.auth.User;
@@ -22,41 +24,44 @@ import java.util.List;
 public class PantryController {
 
     private  final PantryService pantryService;
+    private final PantryMapper mapper;
 
     @GetMapping
-    public ResponseEntity<PantryItemResponse> getUserPantry(@AuthenticationPrincipal User user)
-    {
-        PantryItemResponse response = new PantryItemResponse();
-        List<PantryItem> items = pantryService.getStock(user);
-        return  ResponseEntity.ok(response);
+    public ResponseEntity<List<PantryItemResponse>> getUserPantry(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(mapper.toResponses(pantryService.getStock(user)));
     }
 
     @PostMapping
     public ResponseEntity<Void> addItemsToPantry(
             @AuthenticationPrincipal User user,
-            @RequestBody AddPantryItemRequest request)
+            @RequestBody List<AddPantryItemRequest> request)
     {
 
-
+        pantryService.addAllToStock(mapper.toCommands(request), user);
 
         return   ResponseEntity.ok().build();
     }
 
     @PutMapping
-    public ResponseEntity<Void> updateItemsInPantry(@AuthenticationPrincipal User user)
+    public ResponseEntity<Void> updateItemsInPantry(
+            @AuthenticationPrincipal User user,
+            @RequestParam UpdatePantryItemRequest request)
     {
+        pantryService.updateItemFromStock(mapper.toCommand(request), user);
         return   ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> removeItemInPantry(@AuthenticationPrincipal User user)
+    public ResponseEntity<Void> removeItemInPantry(@AuthenticationPrincipal User user, @RequestParam Long id)
     {
+        pantryService.remove(id, user);
         return   ResponseEntity.ok().build();
     }
 
     @DeleteMapping
     public  ResponseEntity<Void> removeAllItemsInPantry(@AuthenticationPrincipal User user)
     {
+        pantryService.clearStock(user);
         return    ResponseEntity.ok().build();
     }
 

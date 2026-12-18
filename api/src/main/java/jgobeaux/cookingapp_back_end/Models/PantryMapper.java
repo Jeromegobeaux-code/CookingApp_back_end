@@ -28,13 +28,16 @@ public interface PantryMapper {
     @Mapping(target = "ingredientId", source = "ingredient.id")
     @Mapping(target = "ingredientName", source = "ingredient.name")
     @Mapping(target = "category", source = "ingredient.category.name")
+    @Mapping(target = "unit", source = "ingredient.unit")
+    @Mapping(target = "expirationDate", source = "expiration")
     PantryItemResponse toResponse(PantryItem item);
 
     List<PantryItemResponse> toResponses(List<PantryItem> items);
 
     @Mapping(target = "ingredientId", source = "ingredient.id")
     @Mapping(target = "name", source = "ingredient.name")
-    @Mapping(target = "missingQuantity", source = "quantity")
+    @Mapping(target = "quantity", source = "quantity")
+    @Mapping(target = "unit", source = "ingredient.unit")
     MissingIngredientResponse toResponse(MissingIngredient missing);
 
     List<MissingIngredientResponse> toMissingResponses(List<MissingIngredient> missing);

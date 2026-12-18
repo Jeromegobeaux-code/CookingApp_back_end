@@ -4,12 +4,14 @@ import jakarta.transaction.Transactional;
 import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.planning.PlannedMeal;
 import jgobeaux.cookingapp_back_end.entities.recipes.Recipe;
+import jgobeaux.cookingapp_back_end.entities.recipes.RecipeIngredient;
 import jgobeaux.cookingapp_back_end.exceptions.PlanningEceptions.PlannedMealNotFoundException;
 import jgobeaux.cookingapp_back_end.exceptions.PlanningEceptions.SlotAlreadyTakenException;
 import jgobeaux.cookingapp_back_end.exceptions.RecipeExceptions.RecipeNotFoundException;
 import jgobeaux.cookingapp_back_end.models.PlanMealCommand;
 import jgobeaux.cookingapp_back_end.repositories.planning.PlannedMealRepository;
 import jgobeaux.cookingapp_back_end.repositories.recipes.RecipeRepository;
+import jgobeaux.cookingapp_back_end.services.pantry.ShortageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +26,7 @@ public class PlanningServiceImpl implements  PlanningService
 {
     private final PlannedMealRepository plannedMealRepository;
     private final RecipeRepository recipeRepository;
+    private final ShortageService shortageService;
 
     @Override
     public List<PlannedMeal> getMeals(User user, LocalDate from, LocalDate to) {
@@ -43,6 +46,8 @@ public class PlanningServiceImpl implements  PlanningService
         Recipe recipe = recipeRepository.findById(command.recipeId()).orElseThrow(RecipeNotFoundException::new);
 
         PlannedMeal meal = new PlannedMeal(user,recipe,command.date(),command.mealType());
+
+        shortageService.checkShortage(meal,user);
 
         return plannedMealRepository.save(meal);
     }

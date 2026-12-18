@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface IngredientsRepository extends JpaRepository<Ingredient, Long>, JpaSpecificationExecutor<Ingredient> {
 
-    Ingredient findById(long id);
+    Ingredient findByName(String name);
+
 
 }
