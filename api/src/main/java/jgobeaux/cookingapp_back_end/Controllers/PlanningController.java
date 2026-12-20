@@ -36,9 +36,8 @@ public class PlanningController {
         return ResponseEntity.ok(mealMapper.toResponses(planningService.getMeals(user, from, to)));
     }
 
-    @PostMapping("/{id}")
+    @PostMapping
     public ResponseEntity<PlanMealResponse> planNewMeal(
-            @PathVariable Long id,
             @Valid @RequestBody PlanMealRequest request,
             @AuthenticationPrincipal User user
     )
@@ -50,7 +49,7 @@ public class PlanningController {
     }
 
     @PutMapping("/{id}")
-    private ResponseEntity<PlanMealResponse> updateMeal(@PathVariable Long id,
+    public ResponseEntity<PlanMealResponse> updateMeal(@PathVariable Long id,
                                                         @Valid @RequestBody PlanMealRequest request,
                                                         @AuthenticationPrincipal User user)
     {

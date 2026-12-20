@@ -35,23 +35,24 @@ public class PlanningServiceImpl implements  PlanningService
                 .toList();
     }
 
+    @Transactional
     @Override
     public PlannedMeal plan(PlanMealCommand command, User user) {
-
-        if(plannedMealRepository.existsByUserIdAndDateAndMealType(user.getId(),command.date(),command.mealType()))
-        {
+        if (plannedMealRepository.existsByUserIdAndDateAndMealType(user.getId(), command.date(), command.mealType())) {
             throw new SlotAlreadyTakenException();
         }
 
-        Recipe recipe = recipeRepository.findById(command.recipeId()).orElseThrow(RecipeNotFoundException::new);
+        Recipe recipe = recipeRepository.findById(command.recipeId())
+                .orElseThrow(RecipeNotFoundException::new);
 
-        PlannedMeal meal = new PlannedMeal(user,recipe,command.date(),command.mealType());
+        PlannedMeal meal = plannedMealRepository.save(new PlannedMeal(user, recipe, command.date(), command.mealType()));
 
-        shortageService.checkShortage(meal,user);
+        shortageService.checkShortage(meal, user);
 
-        return plannedMealRepository.save(meal);
+        return meal;
     }
 
+    @Transactional
     @Override
     public PlannedMeal update(Long id, PlanMealCommand command, User user) {
         PlannedMeal meal = findOwned(id, user);
@@ -61,10 +62,17 @@ public class PlanningServiceImpl implements  PlanningService
             throw new SlotAlreadyTakenException();
         }
 
+        Recipe recipe = recipeRepository.findById(command.recipeId())
+                .orElseThrow(RecipeNotFoundException::new);
+
         meal.setDate(command.date());
         meal.setMealType(command.mealType());
-        meal.setRecipe(recipeRepository.findById(command.recipeId()).orElseThrow(RecipeNotFoundException::new));
-        return  plannedMealRepository.save(meal);
+        meal.setRecipe(recipe);
+
+        PlannedMeal saved = plannedMealRepository.save(meal);
+        shortageService.checkShortage(saved, user);
+
+        return saved;
     }
 
     @Override
@@ -74,6 +82,7 @@ public class PlanningServiceImpl implements  PlanningService
     }
 
     private PlannedMeal findOwned(Long id, User user) {
-        return plannedMealRepository.findByIdAndUserId(id, user.getId()).orElseThrow(PlannedMealNotFoundException::new);
+        return plannedMealRepository.findByIdAndUserId(id, user.getId())
+                .orElseThrow(PlannedMealNotFoundException::new);
     }
 }

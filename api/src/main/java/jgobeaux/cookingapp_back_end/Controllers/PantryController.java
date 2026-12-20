@@ -1,6 +1,7 @@
 package jgobeaux.cookingapp_back_end.Controllers;
 
 
+import jakarta.validation.Valid;
 import jgobeaux.cookingapp_back_end.Models.PantryMapper;
 import jgobeaux.cookingapp_back_end.Models.Requests.pantry.AddPantryItemRequest;
 import jgobeaux.cookingapp_back_end.Models.Requests.pantry.UpdatePantryItemRequest;
@@ -9,6 +10,7 @@ import jgobeaux.cookingapp_back_end.Models.Responses.pantry.PantryItemResponse;
 import jgobeaux.cookingapp_back_end.entities.auth.User;
 import jgobeaux.cookingapp_back_end.entities.pantry.PantryItem;
 import jgobeaux.cookingapp_back_end.services.pantry.PantryService;
+import jgobeaux.cookingapp_back_end.services.pantry.ShortageService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +27,7 @@ public class PantryController {
 
     private  final PantryService pantryService;
     private final PantryMapper mapper;
+    private final ShortageService shortageService;
 
     @GetMapping
     public ResponseEntity<List<PantryItemResponse>> getUserPantry(@AuthenticationPrincipal User user) {
@@ -34,7 +37,7 @@ public class PantryController {
     @PostMapping
     public ResponseEntity<Void> addItemsToPantry(
             @AuthenticationPrincipal User user,
-            @RequestBody List<AddPantryItemRequest> request)
+            @Valid @RequestBody List<AddPantryItemRequest> request)
     {
 
         pantryService.addAllToStock(mapper.toCommands(request), user);
@@ -45,14 +48,16 @@ public class PantryController {
     @PutMapping
     public ResponseEntity<Void> updateItemsInPantry(
             @AuthenticationPrincipal User user,
-            @RequestParam UpdatePantryItemRequest request)
+            @Valid @RequestBody UpdatePantryItemRequest request)
     {
         pantryService.updateItemFromStock(mapper.toCommand(request), user);
         return   ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> removeItemInPantry(@AuthenticationPrincipal User user, @RequestParam Long id)
+    public ResponseEntity<Void> removeItemInPantry(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id)
     {
         pantryService.remove(id, user);
         return   ResponseEntity.ok().build();
@@ -65,9 +70,11 @@ public class PantryController {
         return    ResponseEntity.ok().build();
     }
 
-    @GetMapping("/shortage")
-    public  ResponseEntity<MissingIngredientResponse> getShortagePantry(@AuthenticationPrincipal User user)
-    {
-      return   ResponseEntity.ok().build();
-    }
+//    @GetMapping("/shortage")
+//    public  ResponseEntity<List<MissingIngredientResponse>> getShortagePantry(@AuthenticationPrincipal User user)
+//    {
+//
+//
+//        return   ResponseEntity.ok().build();
+//    }
 }

@@ -19,6 +19,8 @@ public interface PantryItemRepository extends JpaRepository<PantryItem, Long>
 
     Optional<PantryItem> findByIdAndUserId(Long id, Long userId);
 
+    List<PantryItem> findAllByUserIdAndIngredientId(Long userId, Long ingredientId);
+
     Optional<PantryItem> findByUserIdAndIngredientId(Long userId, Long ingredientId);
 
     boolean existsByUserIdAndIngredientId(Long userId, Long ingredientId);
