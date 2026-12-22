@@ -47,6 +47,9 @@ public class ShoppingListServiceImpl implements ShoppingListService{
     @Override
     @Transactional
     public void changeQuantityNeeded(Long itemId, BigDecimal quantity, User user) {
+        if (quantity == null || quantity.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
         ToBuy item = findOwned(itemId, user);
         item.setQuantityNeeded(quantity);
         toBuyRepository.save(item);
